@@ -4,7 +4,7 @@ from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from app.currency import convert_to_usd
-from app.models import Activity, Lead, Source
+from app.models import Activity, FollowUp, Lead, Source
 from app.schemas import LeadCreate, LeadUpdate
 from app.scoring import calculate_lead_score
 
@@ -153,3 +153,55 @@ def create_activity(
     db.commit()
     db.refresh(activity)
     return activity
+
+
+def create_followup(
+    db: Session,
+    *,
+    lead_id: int,
+    due_date: datetime,
+    note: str,
+) -> FollowUp:
+    followup = FollowUp(
+        lead_id=lead_id,
+        due_date=due_date,
+        note=note.strip(),
+        status="pending",
+    )
+    db.add(followup)
+    db.commit()
+    db.refresh(followup)
+    return followup
+
+
+def complete_followup(
+    db: Session,
+    followup_id: int,
+    *,
+    completed_at: datetime | None = None,
+) -> FollowUp | None:
+    followup = db.get(FollowUp, followup_id)
+    if followup is None:
+        return None
+    followup.status = "completed"
+    followup.completed_at = completed_at or datetime.now(UTC)
+    db.commit()
+    db.refresh(followup)
+    return followup
+
+
+def list_overdue_followups(
+    db: Session,
+    *,
+    as_of: datetime | None = None,
+) -> list[FollowUp]:
+    reference_time = as_of or datetime.now(UTC)
+    return (
+        db.query(FollowUp)
+        .filter(
+            FollowUp.status == "pending",
+            FollowUp.due_date <= reference_time,
+        )
+        .order_by(FollowUp.due_date.asc())
+        .all()
+    )
