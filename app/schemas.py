@@ -50,3 +50,56 @@ class LeadResponse(BaseModel):
     notes: str | None
     created_at: datetime
     updated_at: datetime
+
+
+class SourceCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=50)
+    description: str | None = Field(default=None, max_length=255)
+
+
+class SourceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    description: str | None
+    created_at: datetime
+
+
+class ActivityCreate(BaseModel):
+    type: ActivityType
+    summary: str = Field(..., min_length=1)
+    occurred_at: datetime | None = None
+
+
+class ActivityResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    lead_id: int
+    type: str
+    summary: str
+    occurred_at: datetime
+
+
+class FollowUpCreate(BaseModel):
+    lead_id: int = Field(..., gt=0)
+    due_date: datetime
+    note: str = Field(..., min_length=1, max_length=255)
+
+
+class FollowUpResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    lead_id: int
+    due_date: datetime
+    note: str
+    status: str
+    completed_at: datetime | None
+    created_at: datetime
+
+
+class CsvImportResponse(BaseModel):
+    imported_count: int
+    errors: list[str]

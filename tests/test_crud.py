@@ -2,8 +2,6 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
-from app.database import Base, create_db_engine
-from app.models import Activity
 from pydantic import ValidationError
 from sqlalchemy.orm import sessionmaker
 
@@ -16,6 +14,8 @@ from app.crud import (
     list_leads,
     update_lead,
 )
+from app.database import Base, create_db_engine
+from app.models import Activity
 from app.schemas import LeadCreate, LeadUpdate
 
 
