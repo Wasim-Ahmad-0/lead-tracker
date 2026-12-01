@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+pydantic[email]
+streamlit
+requests
+pytest
+pytest-cov
+httpx
+ruff
+pre-commit
+faker
