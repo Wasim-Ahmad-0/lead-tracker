@@ -1,9 +1,16 @@
 # Lead Tracker
 
-Opportunities die in cluttered inboxes, WhatsApp threads, and scattered notes—follow-ups slip, and you never know which channels actually pay off. I built **Lead Tracker** to bring every lead into one structured pipeline: scoring priorities automatically, surfacing overdue follow-ups before they go cold, and delivering SQL-backed conversion reports you can trust.
+A lightweight CRM / opportunity tracker built with **FastAPI**, **SQLAlchemy 2.x**, and **Streamlit** to capture leads or job opportunities in one place, track pipeline stages, schedule follow-ups, score leads automatically, import CSVs, and view conversion and pipeline reports.
 
-## Tech Stack
-* **Backend:** Python 3.12, FastAPI, SQLAlchemy, Alembic
-* **Database:** SQLite (MVP) → PostgreSQL (Scale)
-* **Dashboard:** Streamlit
-* **Testing & Quality:** pytest, pytest-cov, ruff, GitHub Actions
+## Key Features
+- **Lead & Source Management:** Create, update, filter, search, and delete leads across acquisition sources (`New` → `Contacted` → `Qualified` → `Proposal` → `Won` / `Lost`).
+- **Automated Lead Scoring & Currency Normalization:** Rule-based lead scoring and multi-currency conversion to USD (`Decimal` precision).
+- **Follow-Up Scheduling:** Schedule follow-ups, mark them complete, and surface overdue follow-ups.
+- **CSV Import & Sample Data:** Bulk import leads via CSV with row-level error reporting, plus `data/sample_leads.csv` and `scripts/seed_leads.py` for instant testing.
+- **Pipeline & Conversion Reports:** Stage counts, total pipeline value in USD, and source win-rate analytics.
+
+## Setup (3 Commands)
+```bash
+git clone [https://github.com/Wasim-Ahmad-0/lead-tracker.git](https://github.com/Wasim-Ahmad-0/lead-tracker.git)
+cd lead-tracker
+pip install -r requirements.txt
